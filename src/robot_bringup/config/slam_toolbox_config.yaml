@@ -1,0 +1,29 @@
+slam_toolbox:
+  ros__parameters:
+    # Basic settings
+    use_sim_time: false
+    use_odom: true   # true dùng odom bên ngoài 
+  
+    # Frame names
+    map_frame: map
+    odom_frame: odom
+    base_frame: base_link
+    
+    # Topics
+    scan_topic: /scan
+    odom_topic: /odom
+    mode: mapping
+    
+    # Loop closing
+    do_loop_closing: true
+    
+    # Map resolution
+    resolution: 0.05
+    
+    # Laser range
+    min_laser_range: 0.2
+    max_laser_range: 12.0
+
+    # Timing
+    minimum_time_interval: 0.1    # thời gian nhận 2 scan liên tiếp
+    

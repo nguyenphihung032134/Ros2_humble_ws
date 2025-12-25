@@ -1,0 +1,12 @@
+robot_interface:
+  ros__parameters:
+    serial_port: "/dev/tty_board"
+    baud_rate: 115200
+    encoder_rate: 50.0         # Hz, tần số đọc encoder
+    velocity_rate: 40.0        # Hz, tần số gửi lệnh vận tốc 
+    wheel_radius: 0.062        # m, bán kính bánh xe
+    wheel_base: 0.326          # m, khoảng cách giữa hai bánh xe
+    cmd_vel_topic: "/cmd_vel"
+    encoder_topic: "/wheel_encoder"
+    velocity_timeout: 1.0      #Timeout vận tốc (giây)
+    debug_mode: false         # Chế độ gỡ lỗi

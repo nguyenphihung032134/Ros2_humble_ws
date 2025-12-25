@@ -1,0 +1,15 @@
+rplidar_node:
+  ros__parameters:
+
+    # Connection type: "serial" hoặc "tcp"
+    channel_type: "serial"
+
+    # Cổng serial
+    serial_port: "/dev/tty_lidar"
+
+    # Baudrate chuẩn của RPLIDAR A1/A2
+    serial_baudrate: 256000
+
+    # frame_id xuất ra trong /scan
+    frame_id: "laser"
+

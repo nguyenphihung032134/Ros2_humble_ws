@@ -1,0 +1,17 @@
+laser_scan_matcher:
+  ros__parameters:
+   
+    publish_tf: true     
+    publish_odom: 'odom'   
+                  
+    base_frame: base_link
+    odom_frame: odom
+    laser_frame: laser
+    map_frame: map
+    
+   
+    max_iterations: 20
+    kf_dist_linear: 0.1
+    kf_dist_angular: 0.175
+
+   

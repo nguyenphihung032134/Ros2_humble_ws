@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<robot name="visai_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Include macros -->
+  <xacro:include filename="$(find my_robot_description)/urdf/macros.xacro"/>
+
+  <!-- Robot parameters -->
+  <xacro:property name="base_length" value="0.43"/>
+  <xacro:property name="base_width" value="0.30"/>
+  <xacro:property name="base_height" value="0.01"/>
+  <xacro:property name="wheel_radius" value="0.124"/> <!-- 12.4cm -->
+  <xacro:property name="wheel_separation" value="0.35"/> <!-- Khoảng cách giữa 2 bánh: 26cm -->
+  <xacro:property name="wheel_length" value="0.04"/> <!-- Chiều rộng bánh xe 4cm -->
+  <xacro:property name="wheel_x_position" value="0.0"/> <!-- Tâm bánh xe tại x = 0 -->
+
+
+  <!-- Base link -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="${base_length} ${base_width} ${base_height}"/>
+      </geometry>
+      <origin xyz="0 0 ${base_height + (wheel_radius/2)}" rpy="0 0 0"/>
+      <!-- Màu xanh dương cho base -->
+      <material name="blue">
+        <color rgba="0.2 0.4 0.8 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="${base_length} ${base_width} ${base_height}"/>
+      </geometry>
+      <origin xyz="0 0 ${base_height/2}" rpy="0 0 0"/>
+    </collision>
+  </link>
+
+  <!-- Bánh xe trái và phải - TÂM BÁNH XE TẠI x = 0 -->
+  <xacro:wheel prefix="left_wheel" 
+               x="${wheel_x_position}" 
+               y="${wheel_separation/2}" 
+               z="0" 
+               type="continuous"/>
+  
+  <xacro:wheel prefix="right_wheel" 
+               x="${wheel_x_position}" 
+               y="-${wheel_separation/2}" 
+               z="0" 
+               type="continuous"/>
+  
+  <!-- Bánh xe castor - gắn ở phía sau -->
+  <xacro:wheel_caster prefix="caster" 
+               x="-${0.2}" 
+               y="0" 
+               z="0" 
+               type="fixed"/>
+
+  <!-- LiDAR -->
+  <link name="laser">
+    <visual>
+      <geometry>
+        <cylinder radius="0.05" length="0.05"/>
+      </geometry>
+      <origin xyz="0 0 0.1" rpy="0 0 0"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.03" length="0.04"/>
+      </geometry>
+      <origin xyz="0 0 0.02 " rpy="0 0 0"/>
+    </collision>
+  </link>
+
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser"/>
+    <!-- Đặt LiDAR lên trên thân robot -->
+    <origin xyz="0 0 ${base_height + 0.02}" rpy="0 0 0"/>
+  </joint>
+
+</robot>
